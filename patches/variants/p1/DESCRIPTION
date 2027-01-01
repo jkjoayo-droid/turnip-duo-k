@@ -1,0 +1,1 @@
+Clock boost via a per-context KGSL PWR_MAX constraint (re-asserted every 40 ms) instead of turning the KGSL governor off. The constraint belongs to the GPU context, so it should end with the emulator. For A/B comparison with the standard build.
