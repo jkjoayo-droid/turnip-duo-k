@@ -1,7 +1,9 @@
 name: K release
 on:
+  workflow_dispatch:
   push:
-    tags: ['K*']
+    branches: [main]
+    paths: ['dist/**', '.github/workflows/k_release.yml']
 permissions:
   contents: write
 jobs:
@@ -9,8 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish release
+      - name: Publish a release for every zip in dist/ that has none
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" "dist/$TAG.zip" --title "$TAG" --notes-file "release_notes/$TAG.md"
+        run: |
+          for f in dist/*.zip; do
+            tag="$(basename "$f" .zip)"
+            if gh release view "$tag" >/dev/null 2>&1; then continue; fi
+            gh release create "$tag" "$f" --target "$GITHUB_SHA" --title "$tag" --notes-file "release_notes/$tag.md"
+          done
