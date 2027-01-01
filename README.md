@@ -12,15 +12,21 @@ This is [Voltagia/turnip-adreno722-duo](https://github.com/Voltagia/turnip-adren
 
 ## Download
 
-Get `K7.1-7.zip` from [Releases](https://github.com/jkjoayo-droid/turnip-duo-k/releases) and pick it
-in the emulator's GPU driver menu without unzipping it. What changed against Turnip Duo 5.1 is in
-[release_notes/K7.1-7.md](release_notes/K7.1-7.md).
+Get the newest zip from [Releases](https://github.com/jkjoayo-droid/turnip-duo-k/releases) and pick it
+in the emulator's GPU driver menu without unzipping it.
+
+| File | What it is |
+|---|---|
+| `K7.1-9.zip` | **Recommended.** Per-pass GMEM / direct rendering choice (`cool-vz-auto`). [Notes](release_notes/K7.1-9.md) |
+| `K7.1-7.zip` | Always renders direct to memory, LRZ kept in more passes (`cool-vz-lrz`). [Notes](release_notes/K7.1-7.md) |
 
 ## Build
 
 ```
-K_PASSFLUSH=1 MESA_REF=74920caaa0bed55313e7af00036c61515621913b BUILD_VARIANTS=cool-vz-lrz bash turnip_builder.sh
+K_PASSFLUSH=1 MESA_REF=74920caaa0bed55313e7af00036c61515621913b BUILD_VARIANTS=cool-vz-auto bash turnip_builder.sh
 ```
+
+`cool-vz-auto` is K7.1-9, `cool-vz-lrz` is K7.1-7.
 
 Needs the Android NDK (r29 was used). Everything else is described in
 [UPSTREAM_README.md](UPSTREAM_README.md), the original README of the repository this is based on.
